@@ -1,0 +1,27 @@
+/* Romantic scene styles. The canvas background also changes in world.js. */
+.game-shell.is-romantic { background: #ffd9e7; border-color: #92516e; transition: background-color 1.8s ease, border-color 1.8s ease; }
+.question { color: #b84f7b; text-shadow: 3px 3px #fff; line-height: 1.7; }
+.bouquet-art {
+  position: relative; width: 150px; height: 135px; margin: 0 auto 20px;
+}
+.flower {
+  position: absolute; z-index: 2; color: #6e9ed6;
+  font-family: Georgia, serif; font-size: 43px;
+  text-shadow: 2px 2px #d8e9ff;
+}
+.flower-one { left: 12px; top: 4px; }
+.flower-two { left: 49px; top: -9px; }
+.flower-three { left: 88px; top: 4px; }
+.flower-four { left: 30px; top: 37px; font-size: 35px; }
+.flower-five { left: 78px; top: 38px; font-size: 35px; }
+.wrapper {
+  position: absolute; z-index: 1; left: 22px; bottom: 0; width: 108px; height: 83px;
+  background: linear-gradient(120deg,#9cc9f0,#d5e8ff 48%,#80b4e5);
+  clip-path: polygon(8% 0,92% 0,72% 100%,28% 100%);
+  border: 3px solid #5e8fc3;
+}
+.ribbon {
+  position: absolute; z-index: 3; left: 67px; bottom: 17px; width: 18px; height: 18px;
+  background: #527fb5; transform: rotate(45deg);
+  box-shadow: 10px -8px 0 -4px #527fb5, -9px 8px 0 -4px #527fb5;
+}

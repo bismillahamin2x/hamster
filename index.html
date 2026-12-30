@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b9d8b2">
+  <title>HALO HAMSTER</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/forest.css">
+  <link rel="stylesheet" href="css/romantic.css">
+  <link rel="stylesheet" href="css/game-ui.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <span class="brand">HALO HAMSTER</span>
+      <span class="pixel-tag">so deym bro</span>
+      <button id="musicToggle" class="pixel-button music-toggle" type="button" aria-pressed="true">MUSIC: ON ♪</button>
+    </header>
+
+    <section class="game-shell" aria-label="Hamster game">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Pixel art hamster game"></canvas>
+
+      <div id="gameOverScreen" class="overlay game-over-screen hidden" role="dialog" aria-live="polite" aria-labelledby="gameOverTitle">
+        <p class="eyebrow">its okey belum over</p>
+        <h1 id="gameOverTitle">GAME OVER</h1>
+        <p id="finalScore" class="final-score">Your Score: 0</p>
+        <button id="restartButton" class="pixel-button restart-button" type="button">RESTART</button>
+        <p class="hint">AYOOO COBA LAGII</p>
+      </div>
+
+      <div id="startScreen" class="overlay">
+        <svg class="start-hamster-pixel" viewBox="0 0 96 96" role="img" aria-label="Pixel art hamster" shape-rendering="crispEdges">
+          <rect x="20" y="18" width="20" height="20" fill="#9a6338"/>
+          <rect x="56" y="18" width="20" height="20" fill="#9a6338"/>
+          <rect x="24" y="22" width="12" height="12" fill="#e9b5a5"/>
+          <rect x="60" y="22" width="12" height="12" fill="#e9b5a5"/>
+          <rect x="16" y="34" width="64" height="40" fill="#9a6338"/>
+          <rect x="20" y="38" width="56" height="32" fill="#d69a55"/>
+          <rect x="32" y="50" width="32" height="20" fill="#f4dfbd"/>
+          <rect x="32" y="44" width="6" height="6" fill="#29251f"/>
+          <rect x="58" y="44" width="6" height="6" fill="#29251f"/>
+          <rect x="44" y="56" width="8" height="6" fill="#b86f68"/>
+          <rect x="24" y="72" width="16" height="8" fill="#70472e"/>
+          <rect x="56" y="72" width="16" height="8" fill="#70472e"/>
+          <rect x="40" y="10" width="16" height="8" fill="#8bbbe8"/>
+          <rect x="36" y="6" width="24" height="4" fill="#8bbbe8"/>
+        </svg>
+        <p class="eyebrow">HALO HAMSTER</p>
+        <button id="startButton" class="pixel-button">START GAME</button>
+        <p class="hint">Tap to jump · Swipe DOWN to duck</p>
+      </div>
+
+      <div id="floatingStory" class="floating-story hidden" aria-live="polite" aria-atomic="true">
+        <p id="floatingStoryText" class="floating-story-text"></p>
+      </div>
+
+      <div id="typingScreen" class="overlay typing-screen hidden" aria-live="polite">
+        <h1 id="typingText" class="typing-text"></h1>
+      </div>
+
+      <div id="questionScreen" class="overlay question-screen hidden">
+        <div id="choiceResponsePanel" class="choice-response-panel hidden">
+          <p class="choice-notice">ss dan kirim yaa biar pembuatnya tau!</p>
+          <h2 id="choiceResponse" class="choice-response" aria-live="polite"></h2>
+          <button id="moreGiftButton" class="pixel-button more-gift-button hidden" type="button">MORE GIFT</button>
+        </div>
+        <div id="questionPrompt">
+          <p class="eyebrow">ONE LITTLE QUESTION</p>
+          <h1 class="question">Can I be your boyfriend?</h1>
+          <div class="choice-row">
+            <button id="yesButton" class="pixel-button yes-button" type="button">YES</button>
+            <button id="noButton" class="pixel-button no-button" type="button">NO</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="giftScreen" class="overlay hidden">
+        <div class="bouquet-art" role="img" aria-label="Blue wrapped flower bouquet">
+          <span class="flower flower-one">✿</span>
+          <span class="flower flower-two">✿</span>
+          <span class="flower flower-three">✿</span>
+          <span class="flower flower-four">✿</span>
+          <span class="flower flower-five">✿</span>
+          <span class="wrapper"></span>
+          <span class="ribbon"></span>
+        </div>
+        <h2>pick it up on january 11th honey xixixi</h2>
+        <button id="giftBackButton" class="pixel-button cancel-button" type="button">BACK</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>semangat kak</span>
+      <span id="gameHint">JUMP: TAP / SPACE · DUCK: SWIPE DOWN</span>
+    </footer>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

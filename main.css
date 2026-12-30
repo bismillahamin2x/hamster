@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  --ink: #293b35;
+  --cream: #fff8ed;
+  --pink: #ffd9e7;
+  --deep-pink: #c75c87;
+  --blue: #8bbbe8;
+  --pixel-font: "Press Start 2P", "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: #e9f0df;
+  color: var(--ink);
+  font-family: var(--pixel-font);
+  display: grid;
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+}
+button { font: inherit; }
+.app { width: min(100%, 1100px); }
+.topbar, .footer {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; font-size: 9px; padding: 12px 4px;
+}
+.brand { letter-spacing: 1px; }
+.pixel-tag { opacity: .65; }
+.game-shell {
+  position: relative; overflow: hidden; border: 5px solid var(--ink);
+  background: #a9d3a0; box-shadow: 8px 8px 0 rgba(41,59,53,.18);
+}
+#gameCanvas { display: block; width: 100%; height: auto; image-rendering: pixelated; touch-action: none; }
+.hidden { display: none !important; }
+
+.music-toggle {
+  padding: 8px 10px;
+  font-size: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+@media (max-width: 520px) {
+  .topbar { flex-wrap: wrap; }
+  .music-toggle { margin-left: auto; }
+}
+
+/* Keep the music control available in menus, hide it during active gameplay. */
+body.is-ingame #musicToggle { display: none !important; }

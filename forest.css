@@ -1,0 +1,5 @@
+/* The canvas performs the actual gradual color blend; this smooths the frame edge too. */
+.game-shell {
+  transition: background-color 1.8s ease, border-color 1.8s ease;
+}
+.game-shell.is-forest { background: #a9d3a0; }

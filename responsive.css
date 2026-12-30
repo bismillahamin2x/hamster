@@ -1,0 +1,157 @@
+@media (max-width: 600px) {
+  body { padding-left: 7px; padding-right: 7px; }
+  .topbar, .footer { font-size: 7px; }
+  .game-shell { border-width: 3px; }
+  .overlay { padding: 12px; }
+  .pixel-button { padding: 13px 15px; font-size: 8px; }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  .app { width: 100%; }
+}
+
+
+/* iOS viewport: keep the complete game inside the visible screen. */
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body {
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding: max(6px, env(safe-area-inset-top)) max(7px, env(safe-area-inset-right))
+           max(6px, env(safe-area-inset-bottom)) max(7px, env(safe-area-inset-left));
+}
+.app {
+  width: min(100%, 1100px);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.topbar, .footer {
+  flex: 0 0 auto;
+  padding: clamp(5px, 1.2vh, 12px) 4px;
+}
+.game-shell {
+  width: 100%;
+  flex: 0 1 auto;
+  min-height: 0;
+}
+#gameCanvas {
+  width: 100%;
+  height: auto;
+  max-height: min(70vh, 70dvh);
+  object-fit: contain;
+}
+.overlay { padding: clamp(8px, 2.5vw, 24px); }
+@media (max-width: 600px) {
+  .topbar, .footer { font-size: clamp(5px, 1.65vw, 7px); gap: 5px; }
+  .topbar { padding-top: 4px; padding-bottom: 5px; }
+  .footer { padding-top: 5px; padding-bottom: 4px; }
+  .floating-story {
+    top: 39%;
+    left: 3%;
+    width: 76%;
+    max-height: 38%;
+    padding: 6px 7px;
+  }
+  .floating-story-text { font-size: clamp(7px, 2.05vw, 10px); line-height: 1.2; }
+  .question-screen .question {
+    font-size: clamp(17px, 5.2vw, 25px);
+    line-height: 1.45;
+    margin: 10px 0 16px;
+  }
+  .question-screen .pixel-button { min-width: 105px; padding: 12px 10px; }
+  .choice-response-panel { padding: 14px 10px; }
+}
+
+@media (max-width: 600px) {
+  .floating-story { top: 17%; left: 50%; width: 82%; }
+}
+
+
+/* Android fullscreen redesign: viewport filling layout, readable text, softer non-box UI. */
+@media (max-width: 700px) {
+ html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+ body{display:block;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);min-height:100dvh;background:#a9d3a0}
+ .app{width:100%;height:100dvh;max-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;gap:0}
+ .topbar,.footer{flex:0 0 auto;width:100%;padding:10px 14px;gap:10px;font-size:clamp(11px,3.1vw,15px);line-height:1.4}
+ .brand{letter-spacing:0;font-size:clamp(13px,3.7vw,18px)} .pixel-tag{font-size:clamp(10px,2.8vw,13px)}
+ .game-shell{flex:1 1 auto;min-height:0;width:100%;border:0;border-radius:0;box-shadow:none;display:flex;align-items:center;justify-content:center}
+ #gameCanvas{width:100%;height:auto;max-height:100%;object-fit:contain}
+ .overlay{padding:clamp(18px,5vw,30px)} .overlay h1{font-size:clamp(24px,7vw,36px);line-height:1.45;max-width:100%;margin:14px 0}
+ .overlay h2{font-size:clamp(20px,5.8vw,30px);line-height:1.5}
+ .eyebrow,.hint,.intro,.gift-note,.status{font-size:clamp(13px,3.6vw,17px);line-height:1.6}
+ .pixel-button{font-size:clamp(16px,4.5vw,21px);padding:16px 24px;min-height:58px;border:2px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 rgba(41,59,53,.22)}
+ .choice-row{gap:14px;width:100%}.choice-row .pixel-button{flex:1;max-width:220px}
+ #questionScreen .question{width:100%;max-width:100%;font-size:clamp(26px,7.4vw,40px);line-height:1.45;letter-spacing:0;margin:14px 0 24px}
+ #questionScreen .pixel-button{min-width:0;font-size:clamp(18px,5vw,23px)}
+ .choice-response{font-size:clamp(17px,4.8vw,23px);line-height:1.55}
+ .choice-response-panel{width:100%;border:0;border-radius:18px;padding:18px 14px;background:rgba(255,255,255,.82)} .choice-notice{font-size:clamp(13px,3.8vw,17px)}
+ .story-screen{padding:clamp(18px,5vw,30px)} .story-text{width:100%;font-size:clamp(23px,6.3vw,32px);line-height:1.5}.story-counter{font-size:clamp(13px,3.6vw,17px)}
+ .popup-actions{gap:12px}.popup-actions .pixel-button{min-width:0;padding:15px 18px;font-size:clamp(15px,4.2vw,20px)}
+ .floating-story{top:8%;left:50%;transform:translateX(-50%);width:92%;max-height:34%;padding:12px 14px;border:0;border-radius:18px;box-shadow:0 5px 18px rgba(80,48,62,.12)}
+ .floating-story-text{font-size:clamp(15px,4.2vw,22px);line-height:1.4}
+ .typing-text{font-size:clamp(25px,7vw,38px);line-height:1.5;padding:14px 18px;border:0;border-radius:18px;box-shadow:0 5px 18px rgba(80,48,62,.12)}
+ .bouquet-art{transform:scale(1.15);margin-bottom:24px} #giftScreen h2{font-size:clamp(21px,5.8vw,30px)}
+}
+@media (max-width:700px) and (orientation:landscape){.topbar,.footer{padding:5px 12px;font-size:clamp(10px,2.4vw,13px)}.overlay h1{font-size:clamp(20px,5vw,30px);margin:8px 0}.pixel-button{min-height:46px;padding:10px 18px}.floating-story{top:5%;max-height:40%}}
+
+
+/* Android refinement: larger dialogue card and stronger camera focus on hamster. */
+@media (max-width: 700px) {
+  .floating-story {
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96%;
+    max-width: none;
+    max-height: 43%;
+    padding: clamp(14px, 4vw, 22px) clamp(14px, 4.5vw, 24px);
+    border: 2px solid rgba(184, 79, 123, .42);
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(80, 48, 62, .16);
+  }
+  .floating-story-text {
+    font-size: clamp(18px, 4.8vw, 25px);
+    line-height: 1.42;
+    min-height: 1.3em;
+  }
+  .floating-story.is-fading { transform: translate(-50%, -8px); }
+}
+@media (max-width: 700px) and (orientation: landscape) {
+  .floating-story { top: 3%; width: 94%; max-height: 48%; padding: 8px 12px; }
+  .floating-story-text { font-size: clamp(16px, 3.3vw, 21px); line-height: 1.25; }
+}
+
+/* Start menu pixel hamster accent; decorative only, game controls remain untouched. */
+@media (max-width: 700px) {
+  .start-hamster-pixel { width: clamp(84px, 24vw, 132px); height: auto; image-rendering: pixelated; margin: 0 0 8px; filter: drop-shadow(0 4px 0 rgba(41,59,53,.12)); flex: 0 0 auto; }
+  #startScreen { gap: 3px; }
+}
+@media (min-width: 701px) {
+  .start-hamster-pixel { width: 88px; height: 88px; margin-bottom: 6px; image-rendering: pixelated; }
+}
+
+
+/* Initial story popup: use the same pixel typeface as the game UI. */
+.floating-story-text {
+  font-family: var(--pixel-font);
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: clamp(8px, 1.25vw, 12px);
+  line-height: 1.8;
+}
+@media (max-width: 700px) {
+  .floating-story-text {
+    font-family: var(--pixel-font);
+    font-size: clamp(10px, 2.7vw, 15px);
+    line-height: 1.8;
+  }
+}
+@media (max-width: 700px) and (orientation: landscape) {
+  .floating-story-text { font-size: clamp(9px, 2.1vw, 13px); line-height: 1.7; }
+}
